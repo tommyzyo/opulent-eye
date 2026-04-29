@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>华丽之眼 THE OPULENT EYE — 西洋古董收藏与室内美学</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600&family=Noto+Serif+SC:wght@200;300;400;500;600;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --burgundy: oklch(0.32 0.12 15);
+  --burgundy-deep: oklch(0.22 0.10 15);
+  --gold: oklch(0.78 0.12 85);
+  --gold-light: oklch(0.88 0.08 85);
+  --gold-pale: oklch(0.95 0.03 85);
+  --cream: oklch(0.97 0.01 90);
+  --ivory: oklch(0.99 0.005 90);
+  --charcoal: oklch(0.18 0.02 60);
+  --warm-gray: oklch(0.55 0.02 60);
+  --warm-gray-light: oklch(0.75 0.015 60);
+
+  --font-display: 'Playfair Display', 'Noto Serif SC', serif;
+  --font-body: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  --font-accent: 'Libre Baskerville', 'Noto Serif SC', serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: clamp(14px, 1.2vw, 18px);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--ivory);
+  color: var(--charcoal);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--burgundy-deep);
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ===== CUSTOM CURSOR ===== */
+.cursor-dot {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  transition: transform 0.15s ease;
+  mix-blend-mode: difference;
+}
+
+/* ===== PRELOADER ===== */
+.preloader {
+  position: fixed; inset: 0;
+  background: var(--burgundy-deep);
+  z-index: 100000;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.8s;
+}
+.preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.preloader-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  color: var(--gold);
+  letter-spacing: 0.4em;
+  font-weight: 300;
+  animation: preloaderPulse 2s ease-in-out infinite;
+}
+.preloader-line {
+  width: 120px; height: 1px;
+  background: var(--gold);
+  margin-top: 2rem;
+  animation: preloaderLine 2s ease-in-out infinite;
+  transform-origin: left;
+}
+@keyframes preloaderPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+@keyframes preloaderLine {
+  0% { transform: scaleX(0); }
+  50% { transform: scaleX(1); }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 9999;
+  padding: 1.5rem 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background 0.5s, padding 0.5s, backdrop-filter 0.5s;
+}
+nav.scrolled {
+  background: rgba(250, 248, 245, 0.9);
+  backdrop-filter: blur(20px);
+  padding: 1rem 3rem;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.05);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  transition: color 0.5s;
+}
+nav.scrolled .nav-logo { color: var(--burgundy-deep); }
+.nav-logo span {
+  display: block;
+  font-size: 0.55rem;
+  letter-spacing: 0.5em;
+  font-weight: 300;
+  opacity: 0.7;
+  margin-top: 2px;
+}
+.nav-links { display: flex; gap: 2.5rem; align-items: center; }
+.nav-links a {
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  transition: color 0.5s, opacity 0.3s;
+  position: relative;
+}
+nav.scrolled .nav-links a { color: var(--charcoal); }
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-links a:hover { opacity: 0.7; }
+
+/* ===== HERO ===== */
+.hero {
+  height: 100vh; min-height: 700px;
+  position: relative;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--burgundy-deep);
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 40%, oklch(0.28 0.10 15 / 0.8), transparent),
+    radial-gradient(ellipse 60% 80% at 70% 60%, oklch(0.20 0.08 15 / 0.9), transparent);
+}
+.hero-ornament {
+  position: absolute;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  opacity: 0.06;
+}
+.hero-ornament svg { width: 100%; height: 100%; }
+
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center;
+  padding: 2rem;
+}
+.hero-subtitle-top {
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  letter-spacing: 0.6em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: heroReveal 1s 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 8rem);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.3em;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: heroReveal 1.2s 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.hero-title-cn {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 200;
+  color: var(--gold);
+  letter-spacing: 0.5em;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: heroReveal 1s 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.hero-divider {
+  width: 80px; height: 1px;
+  background: var(--gold);
+  margin: 0 auto 2rem;
+  opacity: 0;
+  animation: heroReveal 1s 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.hero-tagline {
+  font-family: var(--font-body);
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+  color: var(--gold-light);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  max-width: 500px;
+  margin: 0 auto 3rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroReveal 1s 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.hero-cta {
+  display: inline-block;
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 1rem 3rem;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroReveal 1s 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.hero-cta:hover {
+  background: var(--gold);
+  color: var(--burgundy-deep);
+}
+
+.hero-scroll {
+  position: absolute; bottom: 3rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+  color: var(--gold);
+  font-family: var(--font-accent);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: heroReveal 1s 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.hero-scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+@keyframes heroReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== FLOATING 3D SHOWCASE ===== */
+.showcase-3d {
+  padding: 8rem 3rem;
+  background: var(--ivory);
+  position: relative;
+}
+.showcase-3d::before {
+  content: '';
+  position: absolute; top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 1px; height: 80px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 6rem;
+}
+.section-label {
+  font-family: var(--font-accent);
+  font-size: 0.65rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  margin-bottom: 1.5rem;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 300;
+  color: var(--charcoal);
+  letter-spacing: 0.05em;
+  line-height: 1.15;
+}
+.section-title em {
+  font-style: italic;
+  color: var(--burgundy);
+}
+.section-subtitle {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 200;
+  color: var(--warm-gray);
+  margin-top: 0.8rem;
+  letter-spacing: 0.3em;
+}
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  perspective: 1200px;
+}
+.showcase-card {
+  position: relative;
+  border-radius: 2px;
+  overflow: hidden;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.showcase-card:hover {
+  transform: rotateY(-5deg) rotateX(3deg) translateZ(30px) scale(1.02);
+}
+.showcase-card:nth-child(2):hover {
+  transform: rotateY(3deg) rotateX(-2deg) translateZ(40px) scale(1.03);
+}
+.showcase-card:nth-child(3):hover {
+  transform: rotateY(5deg) rotateX(3deg) translateZ(30px) scale(1.02);
+}
+.card-3d-wrapper {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-image-container {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--charcoal);
+}
+.card-image-container img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: sepia(0.15) contrast(1.05) brightness(0.95);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s;
+}
+.showcase-card:hover .card-image-container img {
+  transform: scale(1.08);
+  filter: sepia(0) contrast(1.1) brightness(1);
+}
+
+/* 3D shadow overlay */
+.card-3d-shadow {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg,
+    rgba(0,0,0,0) 0%,
+    rgba(0,0,0,0.02) 40%,
+    rgba(0,0,0,0.15) 100%
+  );
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+.showcase-card:hover .card-3d-shadow { opacity: 0.5; }
+
+/* 3D reflection */
+.card-3d-reflection {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg,
+    rgba(255,255,255,0.08) 0%,
+    rgba(255,255,255,0) 50%
+  );
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+.showcase-card:hover .card-3d-reflection { opacity: 1; }
+
+/* Ornamental corner accents */
+.card-ornament {
+  position: absolute;
+  width: 40px; height: 40px;
+  border-color: var(--gold);
+  border-style: solid;
+  opacity: 0;
+  transition: opacity 0.5s, transform 0.5s;
+  pointer-events: none;
+  z-index: 3;
+}
+.card-ornament.tl { top: 12px; left: 12px; border-width: 1px 0 0 1px; transform: translate(-10px, -10px); }
+.card-ornament.tr { top: 12px; right: 12px; border-width: 1px 1px 0 0; transform: translate(10px, -10px); }
+.card-ornament.bl { bottom: 50px; left: 12px; border-width: 0 0 1px 1px; transform: translate(-10px, 10px); }
+.card-ornament.br { bottom: 50px; right: 12px; border-width: 0 1px 1px 0; transform: translate(10px, 10px); }
+.showcase-card:hover .card-ornament { opacity: 1; transform: translate(0,0); }
+
+.card-info {
+  padding: 1.5rem 0.5rem;
+  text-align: center;
+}
+.card-category {
+  font-family: var(--font-accent);
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  margin-bottom: 0.5rem;
+}
+.card-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  letter-spacing: 0.08em;
+}
+.card-name-cn {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--warm-gray);
+  margin-top: 0.3rem;
+  letter-spacing: 0.2em;
+}
+
+/* ===== PHILOSOPHY SECTION ===== */
+.philosophy {
+  padding: 10rem 3rem;
+  background: var(--burgundy-deep);
+  position: relative;
+  overflow: hidden;
+}
+.philosophy-bg-pattern {
+  position: absolute; inset: 0;
+  opacity: 0.04;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 98px, var(--gold) 98px, var(--gold) 99px),
+    repeating-linear-gradient(90deg, transparent, transparent 98px, var(--gold) 98px, var(--gold) 99px);
+}
+.philosophy-content {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative; z-index: 2;
+}
+.philosophy-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  margin-bottom: 2rem;
+}
+.philosophy-quote-cn {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 200;
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  line-height: 2;
+  margin-bottom: 3rem;
+}
+.philosophy-author {
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.philosophy-line {
+  width: 60px; height: 1px;
+  background: var(--gold);
+  margin: 1.5rem auto 0;
+}
+
+/* ===== SERVICES ===== */
+.services {
+  padding: 10rem 3rem;
+  background: var(--cream);
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.service-item {
+  padding: 4rem 3rem;
+  text-align: center;
+  position: relative;
+  border-right: 1px solid oklch(0.88 0.02 60);
+  transition: background 0.5s;
+}
+.service-item:last-child { border-right: none; }
+.service-item:hover { background: var(--gold-pale); }
+
+.service-number {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 2rem;
+}
+.service-icon {
+  width: 60px; height: 60px;
+  margin: 0 auto 2rem;
+  stroke: var(--burgundy);
+  fill: none;
+  stroke-width: 1;
+}
+.service-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+.service-title-cn {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--warm-gray);
+  letter-spacing: 0.3em;
+  margin-bottom: 1.5rem;
+}
+.service-desc {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--warm-gray);
+  line-height: 1.8;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+/* ===== FEATURED COLLECTION ===== */
+.collection {
+  padding: 10rem 3rem;
+  background: var(--ivory);
+  position: relative;
+}
+.collection-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 600px;
+}
+.collection-image {
+  position: relative;
+  overflow: hidden;
+}
+.collection-image img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: sepia(0.1) contrast(1.05);
+  transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.collection-image:hover img { transform: scale(1.05); }
+.collection-text {
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 6rem;
+  background: var(--cream);
+}
+.collection-label {
+  font-family: var(--font-accent);
+  font-size: 0.6rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  margin-bottom: 2rem;
+}
+.collection-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 300;
+  color: var(--charcoal);
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.5rem;
+}
+.collection-heading-cn {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.2rem;
+  font-weight: 200;
+  color: var(--burgundy);
+  letter-spacing: 0.4em;
+  margin-bottom: 2rem;
+}
+.collection-desc {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--warm-gray);
+  line-height: 1.9;
+  margin-bottom: 3rem;
+}
+.collection-link {
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  transition: gap 0.4s;
+}
+.collection-link:hover { gap: 1.5rem; }
+.collection-link-line {
+  width: 40px; height: 1px;
+  background: var(--burgundy);
+  transition: width 0.4s;
+}
+.collection-link:hover .collection-link-line { width: 60px; }
+
+/* ===== TESTIMONIAL ===== */
+.testimonial {
+  padding: 8rem 3rem;
+  background: var(--burgundy-deep);
+  text-align: center;
+}
+.testimonial-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.testimonial-stars {
+  color: var(--gold);
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  margin-bottom: 2rem;
+}
+.testimonial-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+.testimonial-author {
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.testimonial-role {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--warm-gray-light);
+  margin-top: 0.3rem;
+}
+
+/* ===== CONTACT / CTA ===== */
+.contact {
+  padding: 10rem 3rem;
+  background: var(--cream);
+  text-align: center;
+}
+.contact-inner {
+  max-width: 700px;
+  margin: 0 auto;
+}
+.contact-ornament {
+  width: 80px; height: 80px;
+  margin: 0 auto 3rem;
+  stroke: var(--gold);
+  fill: none;
+  stroke-width: 0.5;
+}
+.contact-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  color: var(--charcoal);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+.contact-heading-cn {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.2rem;
+  font-weight: 200;
+  color: var(--burgundy);
+  letter-spacing: 0.5em;
+  margin-bottom: 2rem;
+}
+.contact-text {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: var(--warm-gray);
+  line-height: 1.8;
+  margin-bottom: 3rem;
+}
+.contact-btn {
+  display: inline-block;
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  background: var(--burgundy);
+  padding: 1.2rem 3.5rem;
+  border: 1px solid var(--burgundy);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.contact-btn:hover {
+  background: transparent;
+  color: var(--burgundy);
+}
+.contact-details {
+  margin-top: 4rem;
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+}
+.contact-detail {
+  text-align: center;
+}
+.contact-detail-label {
+  font-family: var(--font-accent);
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  margin-bottom: 0.5rem;
+}
+.contact-detail-value {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--charcoal);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  padding: 3rem;
+  background: var(--charcoal);
+  text-align: center;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+.footer-line {
+  width: 40px; height: 1px;
+  background: rgba(255,255,255,0.2);
+  margin: 1rem auto;
+}
+.footer-text {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.1em;
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.15s; }
+.reveal-delay-2 { transition-delay: 0.3s; }
+.reveal-delay-3 { transition-delay: 0.45s; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .showcase-grid { grid-template-columns: 1fr; max-width: 500px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .service-item { border-right: none; border-bottom: 1px solid oklch(0.88 0.02 60); }
+  .service-item:last-child { border-bottom: none; }
+  .collection-grid { grid-template-columns: 1fr; }
+  .collection-text { padding: 4rem 3rem; }
+  .contact-details { flex-direction: column; gap: 2rem; }
+}
+
+@media (max-width: 640px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1.5rem; }
+  .nav-links a { font-size: 0.6rem; letter-spacing: 0.15em; }
+  .hero-title { font-size: clamp(2.5rem, 12vw, 4rem); }
+  .showcase-3d, .philosophy, .services, .collection, .testimonial, .contact { padding: 5rem 1.5rem; }
+  .collection-text { padding: 3rem 2rem; }
+}
+
+/* ===== NOISE TEXTURE OVERLAY ===== */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 99998;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="preloader-text">THE OPULENT EYE</div>
+  <div class="preloader-line"></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    The Opulent Eye
+    <span>华丽之眼</span>
+  </a>
+  <div class="nav-links">
+    <a href="#collection">珍藏</a>
+    <a href="#services">服务</a>
+    <a href="#about">关于</a>
+    <a href="#contact">联络</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament">
+    <svg viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ornamental damask-like pattern -->
+      <pattern id="damask" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+        <path d="M60 0 C60 30 90 60 60 60 C30 60 60 30 60 0Z" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.3"/>
+        <path d="M60 120 C60 90 30 60 60 60 C90 60 60 90 60 120Z" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.3"/>
+        <circle cx="60" cy="60" r="8" stroke="currentColor" stroke-width="0.3" fill="none" opacity="0.2"/>
+        <path d="M0 60 C30 60 60 30 60 0" stroke="currentColor" stroke-width="0.3" fill="none" opacity="0.15"/>
+        <path d="M120 60 C90 60 60 90 60 120" stroke="currentColor" stroke-width="0.3" fill="none" opacity="0.15"/>
+        <path d="M60 0 L60 120 M0 60 L120 60" stroke="currentColor" stroke-width="0.15" opacity="0.1"/>
+      </pattern>
+      <rect width="100%" height="100%" fill="url(#damask)" style="color: var(--gold)"/>
+      <!-- Corner flourishes -->
+      <g opacity="0.15" stroke="var(--gold)" stroke-width="0.8" fill="none">
+        <path d="M0 200 Q80 200 80 120 Q80 40 160 40"/>
+        <path d="M0 220 Q100 220 100 140 Q100 60 180 60"/>
+        <path d="M1440 200 Q1360 200 1360 120 Q1360 40 1280 40"/>
+        <path d="M1440 220 Q1340 220 1340 140 Q1340 60 1260 60"/>
+        <path d="M0 700 Q80 700 80 780 Q80 860 160 860"/>
+        <path d="M1440 700 Q1360 700 1360 780 Q1360 860 1280 860"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <div class="hero-subtitle-top">Purveyors of Fine Antiquities Since MMXX</div>
+    <h1 class="hero-title">The Opulent Eye</h1>
+    <div class="hero-title-cn">华 丽 之 眼</div>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">西洋古董收藏 · 空间美学设计 · 传承百年匠心</p>
+    <a href="#collection" class="hero-cta">探索珍藏</a>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- 3D SHOWCASE -->
+<section class="showcase-3d" id="collection">
+  <div class="section-header reveal">
+    <div class="section-label">Curated Collection</div>
+    <h2 class="section-title">Masterpieces of <em>Time</em></h2>
+    <p class="section-subtitle">时 光 之 作</p>
+  </div>
+  <div class="showcase-grid">
+    <!-- Card 1 -->
+    <div class="showcase-card reveal reveal-delay-1">
+      <div class="card-3d-wrapper">
+        <div class="card-image-container">
+          <img src="images/37.png" alt="文艺复兴时期铜雕" loading="lazy">
+          <div class="card-3d-shadow"></div>
+          <div class="card-3d-reflection"></div>
+        </div>
+        <div class="card-ornament tl"></div>
+        <div class="card-ornament tr"></div>
+        <div class="card-ornament bl"></div>
+        <div class="card-ornament br"></div>
+      </div>
+      <div class="card-info">
+        <div class="card-category">Bronze Sculpture</div>
+        <div class="card-name">Renaissance Bronze</div>
+        <div class="card-name-cn">文艺复兴铜雕</div>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="showcase-card reveal reveal-delay-2">
+      <div class="card-3d-wrapper">
+        <div class="card-image-container">
+          <img src="images/38.jpeg" alt="法式路易十五沙发" loading="lazy">
+          <div class="card-3d-shadow"></div>
+          <div class="card-3d-reflection"></div>
+        </div>
+        <div class="card-ornament tl"></div>
+        <div class="card-ornament tr"></div>
+        <div class="card-ornament bl"></div>
+        <div class="card-ornament br"></div>
+      </div>
+      <div class="card-info">
+        <div class="card-category">French Furniture</div>
+        <div class="card-name">Louis XV Chaise</div>
+        <div class="card-name-cn">路易十五红绒贵妃椅</div>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="showcase-card reveal reveal-delay-3">
+      <div class="card-3d-wrapper">
+        <div class="card-image-container">
+          <img src="images/39.jpeg" alt="青铜骑士雕塑" loading="lazy">
+          <div class="card-3d-shadow"></div>
+          <div class="card-3d-reflection"></div>
+        </div>
+        <div class="card-ornament tl"></div>
+        <div class="card-ornament tr"></div>
+        <div class="card-ornament bl"></div>
+        <div class="card-ornament br"></div>
+      </div>
+      <div class="card-info">
+        <div class="card-category">Equestrian Bronze</div>
+        <div class="card-name">Cavalier Sculpture</div>
+        <div class="card-name-cn">骑士青铜雕塑</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="about">
+  <div class="philosophy-bg-pattern"></div>
+  <div class="philosophy-content reveal">
+    <blockquote class="philosophy-quote">
+      "Every antique carries the soul of its era,<br>
+      a whisper from the past to the present."
+    </blockquote>
+    <p class="philosophy-quote-cn">
+      每一件古董都承载着时代的灵魂<br>
+      是过去对当下的低语
+    </p>
+    <div class="philosophy-author">— The Opulent Eye · 华丽之眼 —</div>
+    <div class="philosophy-line"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header reveal">
+    <div class="section-label">Our Expertise</div>
+    <h2 class="section-title">Exquisite <em>Services</em></h2>
+    <p class="section-subtitle">匠 心 服 务</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-item reveal reveal-delay-1">
+      <div class="service-number">01</div>
+      <svg class="service-icon" viewBox="0 0 60 60">
+        <rect x="10" y="8" width="40" height="44" rx="2"/>
+        <line x1="18" y1="18" x2="42" y2="18"/>
+        <line x1="18" y1="26" x2="42" y2="26"/>
+        <line x1="18" y1="34" x2="35" y2="34"/>
+        <circle cx="30" cy="46" r="4"/>
+      </svg>
+      <h3 class="service-title">Antique Collection</h3>
+      <p class="service-title-cn">古董收藏</p>
+      <p class="service-desc">甄选欧洲百年珍品，从文艺复兴铜雕到洛可可家具，每一件均经严格鉴定与溯源，确保藏品的历史价值与艺术品质。</p>
+    </div>
+    <div class="service-item reveal reveal-delay-2">
+      <div class="service-number">02</div>
+      <svg class="service-icon" viewBox="0 0 60 60">
+        <path d="M10 50 L10 20 L25 10 L40 20 L40 50"/>
+        <rect x="18" y="30" width="10" height="12"/>
+        <line x1="35" y1="22" x2="50" y2="22"/>
+        <line x1="35" y1="30" x2="50" y2="30"/>
+        <line x1="35" y1="38" x2="50" y2="38"/>
+        <line x1="42" y1="18" x2="42" y2="50"/>
+      </svg>
+      <h3 class="service-title">Interior Styling</h3>
+      <p class="service-title-cn">室内搭配</p>
+      <p class="service-desc">以西洋古董为核心，融合当代美学与古典韵味，为私宅、会所、商业空间打造独一无二的沉浸式空间体验。</p>
+    </div>
+    <div class="service-item reveal reveal-delay-3">
+      <div class="service-number">03</div>
+      <svg class="service-icon" viewBox="0 0 60 60">
+        <circle cx="30" cy="25" r="14"/>
+        <path d="M30 39 L30 52"/>
+        <path d="M20 52 L40 52"/>
+        <circle cx="30" cy="25" r="6"/>
+        <line x1="30" y1="11" x2="30" y2="6"/>
+        <line x1="44" y1="25" x2="49" y2="25"/>
+        <line x1="11" y1="25" x2="6" y2="25"/>
+      </svg>
+      <h3 class="service-title">Appraisal & Consulting</h3>
+      <p class="service-title-cn">鉴定咨询</p>
+      <p class="service-desc">携手国际鉴定专家，提供专业的西洋古董评估、年代考证与市场咨询服务，为您的收藏之路保驾护航。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED COLLECTION -->
+<section class="collection">
+  <div class="collection-grid">
+    <div class="collection-image reveal">
+      <img src="images/38.jpeg" alt="法式古董家具" loading="lazy">
+    </div>
+    <div class="collection-text reveal reveal-delay-1">
+      <div class="collection-label">Featured · 本月精选</div>
+      <h3 class="collection-heading">The Art of<br>European Living</h3>
+      <p class="collection-heading-cn">欧 洲 生 活 美 学</p>
+      <p class="collection-desc">
+        从巴黎沙龙到伦敦庄园，每一件古董都是一段凝固的时光。
+        我们精选十七至十九世纪欧洲古典家具与艺术品，
+        让百年匠心在当代空间中重获新生。
+      </p>
+      <a href="#contact" class="collection-link">
+        <span>了解更多</span>
+        <span class="collection-link-line"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="testimonial-content reveal">
+    <div class="testimonial-stars">✦ ✦ ✦ ✦ ✦</div>
+    <p class="testimonial-text">
+      "华丽之眼不仅仅是一个古董商，更是一位空间美学的造梦师。
+      他们为我的会所挑选的每一件藏品，都成为了空间的灵魂所在。"
+    </p>
+    <div class="testimonial-author">— 陈女士 · 私人会所主理人 —</div>
+    <div class="testimonial-role">Shanghai, China</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <svg class="contact-ornament reveal" viewBox="0 0 80 80">
+      <circle cx="40" cy="40" r="35"/>
+      <circle cx="40" cy="40" r="25"/>
+      <path d="M40 5 L40 15 M40 65 L40 75 M5 40 L15 40 M65 40 L75 40"/>
+      <path d="M15 15 L22 22 M58 58 L65 65 M65 15 L58 22 M22 58 L15 65"/>
+      <circle cx="40" cy="40" r="3"/>
+    </svg>
+    <h2 class="contact-heading reveal">Begin Your Collection</h2>
+    <p class="contact-heading-cn reveal">开 启 您 的 收 藏 之 旅</p>
+    <p class="contact-text reveal">
+      无论是寻觅一件心仪的古董，还是为空间注入古典韵味，
+      我们的团队随时为您提供专业建议与定制服务。
+    </p>
+    <a href="mailto:hello@theopulenteye.com" class="contact-btn reveal">预约咨询</a>
+    <div class="contact-details reveal">
+      <div class="contact-detail">
+        <div class="contact-detail-label">Visit</div>
+        <div class="contact-detail-value">上海市黄浦区外滩源<br>No.1 Bund Source</div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-label">Contact</div>
+        <div class="contact-detail-value">hello@theopulenteye.com<br>+86 21 6888 8888</div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-label">Hours</div>
+        <div class="contact-detail-value">周二至周日 10:00–19:00<br>Tue–Sun</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">The Opulent Eye · 华丽之眼</div>
+  <div class="footer-line"></div>
+  <div class="footer-text">© 2026 The Opulent Eye. All Rights Reserved.</div>
+</footer>
+
+<script>
+// ===== PRELOADER =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('preloader').classList.add('hidden');
+  }, 1500);
+});
+
+// ===== NAV SCROLL =====
+const nav = document.getElementById('nav');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  nav.classList.toggle('scrolled', y > 80);
+  lastScroll = y;
+}, { passive: true });
+
+// ===== SCROLL REVEAL =====
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ===== 3D CARD TILT (mouse tracking) =====
+document.querySelectorAll('.showcase-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    const rotateY = x * 12;
+    const rotateX = -y * 8;
+    card.style.transform = `rotateY(${rotateY}deg) rotateX(${rotateX}deg) translateZ(20px) scale(1.02)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ===== PARALLAX ON HERO =====
+window.addEventListener('scroll', () => {
+  const hero = document.querySelector('.hero');
+  const scrollY = window.scrollY;
+  if (scrollY < window.innerHeight) {
+    hero.querySelector('.hero-content').style.transform =
+      `translateY(${scrollY * 0.3}px)`;
+    hero.querySelector('.hero-ornament').style.transform =
+      `translateY(${scrollY * 0.15}px)`;
+  }
+}, { passive: true });
+</script>
+</body>
+</html>
